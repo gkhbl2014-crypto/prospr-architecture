@@ -1,0 +1,123 @@
+member [icon: user, color: blue] {
+  id string pk
+  first_name string
+  last_name string
+  email string
+  phone string
+  role string
+  status string
+  created_at timestamp
+  updated_at timestamp
+  family_id string fk
+}
+
+family [icon: users, color: blue] {
+  id string pk
+  family_name string 
+  invite_code string 
+  created_at timestamp 
+  updated_at timestamp
+}
+
+consent [icon: signature, color: red]{
+  id string pk
+  member_id long fk
+  setu_consent_id string 
+ 
+  consentHandle           String
+  status                  String
+  purpose                 String
+  dataFrom                Timestamp
+  dataTo                  Timestamp
+  consentExpiry           Timestamp
+  consentCreatedAt        Timestamp
+  consentUpdatedAt        Timestamp
+  createdAt               Timestamp
+  updatedAt               Timestamp
+}
+financialInstitution [icon: school, color: green ]{
+  id                      Long pk
+
+  fipId                   String
+  institutionName         String
+  institutionLogo         String
+  createdAt               Timestamp
+  updatedAt               Timestamp
+}
+financialAccount [icon: rupee, color:green]{
+  id                      Long pk
+memberId                Long fk
+institutionId           Long fk
+consentId               Long fk
+accountReference        String
+maskedAccountNumber     String
+accountName             String
+accountType             String
+currency                String
+currentBalance          BigDecimal
+availableBalance        BigDecimal
+status                  String
+lastSynced              Timestamp
+createdAt               Timestamp
+updatedAt               Timestamp
+}
+transaction [icon: arrow-right-left, color:green]{
+  id                      Long pk
+accountId               Long fk
+transactionReference    String
+transactionDate         Timestamp
+valueDate               Timestamp
+amount                  BigDecimal
+currency                String
+transactionType         String
+description             String
+merchantName            String
+category                String
+balanceAfterTxn         BigDecimal
+createdAt               Timestamp
+updatedAt               Timestamp
+}
+investment [icon: chart,color : orange]{
+  id                      Long pk
+memberId                Long fk
+accountId               Long fk
+investmentType          String
+schemeName              String
+folioNumber             String
+isin                    String
+units                   BigDecimal
+nav                     BigDecimal
+investedAmount          BigDecimal
+currentValue            BigDecimal
+gainLoss                BigDecimal
+lastUpdated             Timestamp
+createdAt               Timestamp
+updatedAt               Timestamp
+}
+liability [icon : arrow,color:red]{
+  id                      Long pk
+memberId                Long fk
+accountId               Long fk
+liabilityType           String
+lenderName              String
+sanctionedAmount        BigDecimal
+outstandingAmount       BigDecimal
+emi                     BigDecimal
+interestRate            BigDecimal
+tenureMonths            Integer
+remainingMonths         Integer
+nextDueDate             Date
+status                  String
+createdAt               Timestamp
+updatedAt               Timestamp
+}
+family.id < member.family_id
+member.id < consent.member_id
+member.id < financialAccount.memberId
+financialAccount.id < transaction.accountId
+financialAccount.id < investment.accountId
+financialAccount.id < liability.accountId
+financialInstitution.id < financialAccount.institutionId
+consent.id < financialAccount.consentId
+
+
